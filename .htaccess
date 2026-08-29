@@ -1,0 +1,82 @@
+# ============================================================================
+# DocTracker - Root .htaccess
+# ============================================================================
+#
+# All requests are handled by index.php.
+# App/, Storage/, Vendor/ and sensitive files must never be directly
+# accessible through the browser.
+#
+# ============================================================================
+
+Options -Indexes
+
+RewriteEngine On
+
+# ============================================================================
+# 1. ALLOW THE FRONT CONTROLLER
+# ============================================================================
+
+RewriteRule ^index\.php$ - [END]
+
+# ============================================================================
+# 2. BLOCK HIDDEN FILES AND DIRECTORIES
+# ============================================================================
+#
+# Blocks:
+# .env
+# .git/
+# .htaccess
+# .htpasswd
+# hidden files/directories
+#
+# ============================================================================
+
+RewriteRule (^|/)\. - [F,L,NC]
+
+# ============================================================================
+# 3. BLOCK SENSITIVE CONFIGURATION FILES
+# ============================================================================
+
+RewriteRule (^|/)(\.env|\.env\..*|composer\.(json|lock)|package(-lock)?\.json)$ - [F,L,NC]
+
+# ============================================================================
+# 4. BLOCK DEVELOPMENT / BACKUP / DATABASE FILES
+# ============================================================================
+
+RewriteRule \.(bak|backup|conf|config|dist|fla|inc|ini|log|old|orig|save|sql|sqlite|sqlite3|swp|tmp|tpl|yml|yaml)$ - [F,L,NC]
+
+# ============================================================================
+# 5. BLOCK PRIVATE APPLICATION DIRECTORIES
+# ============================================================================
+
+RewriteRule ^(App|Storage|Vendor|vendor)(/|$) - [F,L,NC]
+
+# ============================================================================
+# 6. BLOCK DIRECT PHP / SCRIPT EXECUTION
+# ============================================================================
+
+RewriteRule \.(php[0-9]?|phtml|pht|phar)$ - [F,L,NC]
+
+# ============================================================================
+# 7. BLOCK COMMON DEVELOPMENT / SERVER FILES
+# ============================================================================
+
+RewriteRule (^|/)(Dockerfile|docker-compose(\.override)?\.ya?ml|Makefile|phpunit\.xml(\.dist)?|webpack\.config\.js|vite\.config\.(js|ts))$ - [F,L,NC]
+
+# ============================================================================
+# 8. FRONT CONTROLLER
+# ============================================================================
+#
+# Examples:
+#
+# /doctracker/
+# /doctracker/login
+# /doctracker/dashboard
+#
+# all internally become:
+#
+# /doctracker/index.php
+#
+# ============================================================================
+
+RewriteRule ^ index.php [QSA,L]
