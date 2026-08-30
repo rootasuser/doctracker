@@ -376,9 +376,7 @@ try {
             break;
 
         case '/dashboard/profile':
-
-            $controller =
-                new \App\Controllers\DashboardController();
+            $controller = new \App\Controllers\ProfileController();
 
             $controller->index();
 

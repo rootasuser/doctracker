@@ -1,7 +1,1 @@
-[2026-08-30 04:33:49] Unexpected login controller error. | METHOD=POST | URI=/doctracker/login | IP=::1 | SESSION=ACTIVE | EXCEPTION=Call to undefined method App\Models\LoginModel::createRememberToken() | FILE=C:\xampp\htdocs\doctracker\App\Controllers\LoginController.php | LINE=280
-[2026-08-30 04:35:08] Login successful. UID=1 | ROLE_TYPE_UID=1 | ROLE_CATEGORY=school | METHOD=POST | URI=/doctracker/login | IP=::1 | SESSION=ACTIVE
-[2026-08-30 04:35:15] Login successful. UID=1 | ROLE_TYPE_UID=1 | ROLE_CATEGORY=school | METHOD=POST | URI=/doctracker/login | IP=::1 | SESSION=ACTIVE
-[2026-08-30 04:35:35] Login successful. UID=1 | ROLE_TYPE_UID=1 | ROLE_CATEGORY=school | METHOD=POST | URI=/doctracker/login | IP=::1 | SESSION=ACTIVE
-[2026-08-30 05:25:09] Session expired: idle timeout exceeded. | METHOD=GET | URI=/doctracker/dashboard | IP=::1 | SESSION=ACTIVE
-[2026-08-30 05:28:50] Login successful. UID=1 | ROLE_TYPE_UID=1 | ROLE_CATEGORY=admin | METHOD=POST | URI=/doctracker/login | IP=::1 | SESSION=ACTIVE
-[2026-08-30 05:46:02] Login successful. UID=1 | ROLE_TYPE_UID=1 | ROLE_CATEGORY=admin | METHOD=POST | URI=/doctracker/login | IP=::1 | SESSION=ACTIVE
+[2026-08-30 11:26:48] Login successful. UID=1 | ROLE_TYPE_UID=1 | ROLE_CATEGORY=admin | METHOD=POST | URI=/doctracker/login | IP=::1 | SESSION=ACTIVE
