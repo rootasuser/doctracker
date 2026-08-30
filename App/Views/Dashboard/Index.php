@@ -128,7 +128,7 @@ $url = static function (string $path): string {
     <title>
         DocTracker
     </title>
-    <link rel="stylesheet" href="<?= $url('/Public/assets/css/app.css'); ?>?v=<?= $cssVersion; ?>">
+    <link rel="stylesheet" href="<?= $url('/assets/css/app.css'); ?>?v=<?= $cssVersion; ?>">
 
 </head>
 
@@ -178,7 +178,7 @@ $url = static function (string $path): string {
              School Navigation
              ========================================================== -->
 
-        <?php if ($roleTypeCategory === 'school'): ?>
+        <?php if ($roleTypeCategory === 'admin'): ?>
 
             <h3>
                 School

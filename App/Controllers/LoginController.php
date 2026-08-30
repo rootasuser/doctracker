@@ -21,7 +21,7 @@ final class LoginController
     private const REMEMBER_ME_TTL       = 30 * 24 * 60 * 60; // 30 days
 
     private const ALLOWED_ROLE_CATEGORIES = [
-        'school',
+        'admin',
         'office',
         'company',
         'organization',

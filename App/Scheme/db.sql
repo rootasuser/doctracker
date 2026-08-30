@@ -57,7 +57,7 @@ CREATE TABLE IF NOT EXISTS dt_role_type_tbl (
     CONSTRAINT chk_dt_role_type_category
         CHECK (
             role_type_category IN (
-                'school',
+                'admin',
                 'office'
             )
         ),
@@ -163,7 +163,7 @@ INSERT INTO dt_role_type_tbl (
 ) VALUES
 (
     'Bayawan City National High School',
-    'school',
+    'admin',
     'active'
 ),
 (

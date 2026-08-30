@@ -61,6 +61,12 @@ RewriteRule (^|/)(Dockerfile|docker-compose(\.override)?\.ya?ml|Makefile|phpunit
 # These are served directly by Apache and DO NOT go through index.php.
 #
 # ============================================================================
+# ============================================================================
+# 8. TRANSPARENTLY SERVE /assets/* FROM Public/assets/*
+# ============================================================================
+
+RewriteCond %{REQUEST_URI} ^/doctracker/assets/
+RewriteRule ^assets/(.*)$ Public/assets/$1 [L]
 
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
