@@ -203,3 +203,42 @@ INSERT INTO dt_user_tbl (
     'active'
 );
 
+
+CREATE TABLE IF NOT EXISTS dt_remember_token_tbl (
+
+    remember_token_uid BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+
+    user_uid INT UNSIGNED NOT NULL,
+
+    token_hash CHAR(64) NOT NULL,
+
+    expires_at DATETIME NOT NULL,
+
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    last_used_at DATETIME NULL,
+
+    PRIMARY KEY (remember_token_uid),
+
+    UNIQUE KEY uq_dt_remember_token_hash (
+        token_hash
+    ),
+
+    KEY idx_dt_remember_user (
+        user_uid
+    ),
+
+    KEY idx_dt_remember_expires (
+        expires_at
+    ),
+
+    CONSTRAINT fk_dt_remember_user
+        FOREIGN KEY (user_uid)
+        REFERENCES dt_user_tbl (uid)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+
+)
+ENGINE=InnoDB
+DEFAULT CHARACTER SET=utf8mb4
+COLLATE=utf8mb4_unicode_ci;

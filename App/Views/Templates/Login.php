@@ -69,6 +69,18 @@ if ($loginError !== null) {
         required
     >
 
+    <div>
+    <label>
+        <input
+            type="checkbox"
+            name="remember_me"
+            value="1"
+        >
+
+        Remember me for 30 days
+    </label>
+</div>
+
     <button type="submit">
         Sign In
     </button>

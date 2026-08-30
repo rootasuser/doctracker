@@ -173,6 +173,34 @@ if (
     session_start();
 }
 
+
+/*
+|--------------------------------------------------------------------------
+| Automatic Remember-Me Authentication
+|--------------------------------------------------------------------------
+*/
+
+try {
+
+    if (
+        !isset($_SESSION['authenticated']) ||
+        $_SESSION['authenticated'] !== true
+    ) {
+        \App\Core\Security\RememberMe::authenticate();
+    }
+
+} catch (Throwable $exception) {
+
+    error_log(
+        sprintf(
+            '[DocTracker] Remember-me authentication error: %s in %s:%d',
+            $exception->getMessage(),
+            $exception->getFile(),
+            $exception->getLine()
+        )
+    );
+}
+
 /*
 |--------------------------------------------------------------------------
 | Security Headers
