@@ -5,6 +5,8 @@ declare(strict_types=1);
 use App\Config\App;
 use App\Core\Security\Csrf;
 
+$cssVersion = @filemtime(PUBLIC_PATH . '/assets/css/app.css') ?: time();
+
 /*
 |--------------------------------------------------------------------------
 | Dashboard Session Data
@@ -126,6 +128,7 @@ $url = static function (string $path): string {
     <title>
         DocTracker
     </title>
+    <link rel="stylesheet" href="<?= $url('/Public/assets/css/app.css'); ?>?v=<?= $cssVersion; ?>">
 
 </head>
 

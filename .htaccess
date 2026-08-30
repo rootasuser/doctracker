@@ -1,12 +1,6 @@
 # ============================================================================
 # DocTracker - Root .htaccess
 # ============================================================================
-#
-# All requests are handled by index.php.
-# App/, Storage/, Vendor/ and sensitive files must never be directly
-# accessible through the browser.
-#
-# ============================================================================
 
 Options -Indexes
 
@@ -20,15 +14,6 @@ RewriteRule ^index\.php$ - [END]
 
 # ============================================================================
 # 2. BLOCK HIDDEN FILES AND DIRECTORIES
-# ============================================================================
-#
-# Blocks:
-# .env
-# .git/
-# .htaccess
-# .htpasswd
-# hidden files/directories
-#
 # ============================================================================
 
 RewriteRule (^|/)\. - [F,L,NC]
@@ -64,19 +49,36 @@ RewriteRule \.(php[0-9]?|phtml|pht|phar)$ - [F,L,NC]
 RewriteRule (^|/)(Dockerfile|docker-compose(\.override)?\.ya?ml|Makefile|phpunit\.xml(\.dist)?|webpack\.config\.js|vite\.config\.(js|ts))$ - [F,L,NC]
 
 # ============================================================================
-# 8. FRONT CONTROLLER
+# 8. ALLOW EXISTING FILES AND DIRECTORIES
 # ============================================================================
 #
 # Examples:
 #
-# /doctracker/
-# /doctracker/login
-# /doctracker/dashboard
+# /assets/css/app.css
+# /assets/js/app.js
+# /assets/images/logo.png
 #
-# all internally become:
-#
-# /doctracker/index.php
+# These are served directly by Apache and DO NOT go through index.php.
 #
 # ============================================================================
 
-RewriteRule ^ index.php [QSA,L]
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [END]
+
+# ============================================================================
+# 9. FRONT CONTROLLER
+# ============================================================================
+#
+# Everything that does not physically exist is handled by index.php.
+#
+# Examples:
+#
+# /login
+# /dashboard
+# /dashboard/profile
+# /logout
+#
+# ============================================================================
+
+RewriteRule ^ index.php [QSA,END]

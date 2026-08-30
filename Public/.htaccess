@@ -1,0 +1,23 @@
+Options -Indexes
+
+# ------------------------------------------------------------
+# Block direct access to PHP files
+# ------------------------------------------------------------
+
+<FilesMatch "\.php$">
+    Require all denied
+</FilesMatch>
+
+# ------------------------------------------------------------
+# Block sensitive files
+# ------------------------------------------------------------
+
+<FilesMatch "(^\.|\.env|\.ini|\.log|\.sql|\.bak|\.config)$">
+    Require all denied
+</FilesMatch>
+
+# ------------------------------------------------------------
+# Prevent directory listing
+# ------------------------------------------------------------
+
+Options -Indexes

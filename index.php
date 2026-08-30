@@ -11,6 +11,7 @@ declare(strict_types=1);
 define('BASE_PATH', __DIR__);
 define('APP_PATH', BASE_PATH . DIRECTORY_SEPARATOR . 'App');
 define('STORAGE_PATH', BASE_PATH . DIRECTORY_SEPARATOR . 'Storage');
+define('PUBLIC_PATH', APP_PATH . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . 'Public');
 
 /*
 |--------------------------------------------------------------------------
